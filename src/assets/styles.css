@@ -549,6 +549,8 @@ a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border
   border-radius: 0; box-shadow: none; background: transparent;
   object-fit: contain; height: clamp(200px, 24vw, 300px);
 }
+/* Phone mockup beside a feature's text: tall, so it gets far more height than a wide banner. */
+.feature-img.img-transparent:not(.tp-phone) { height: clamp(380px, 56vw, 660px); }
 
 /* Image-forward card with floating caption — Varaus destination card */
 .tile.card-photo {
