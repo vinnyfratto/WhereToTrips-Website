@@ -50,8 +50,8 @@ sections:
       post: ''
     lede: It's about time the travel app industry got disrupted by someone with the traveler's best interests in mind.
     image:
-      src: /media/oniPhone_2.png
-      alt: Aerial view of a turquoise lagoon surrounded by white sand
+      src: /media/PhoneHero.png
+      alt: The WhereTo app on two phones, showing the Discover home screen
       transparent: true
     id: vibes
     flip: false
