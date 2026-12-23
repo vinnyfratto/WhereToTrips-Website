@@ -724,12 +724,12 @@ const SECTIONS = {
   comms: {
     title: 'Notifications',
     read: (p) => readGrid([
-      { label: 'Marketing emails', value: p.marketing_opt_in ? 'On' : 'Off' },
+      { label: 'Trip ideas and deals', value: p.marketing_opt_in ? 'On' : 'Off' },
       { label: 'Push notifications', value: 'Set on each phone in the WhereTo app' },
     ]) + '<p class="tv-note">Booking confirmations and trip essentials still get sent by email either way.</p>',
     edit: (p) => '<label class="check"><input data-f="marketing_opt_in" type="checkbox"' +
       (p.marketing_opt_in ? ' checked' : '') + ' />' +
-      '<span><strong>Marketing emails</strong><br />Deals, price drops, and trip inspiration</span></label>',
+      '<span><strong>Trip ideas and deals</strong><br />Travel ideas, deals, and WhereTo Trips news</span></label>',
     collect: (v) => ({ marketing_opt_in: !!v.marketing_opt_in }),
   },
 

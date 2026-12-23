@@ -44,6 +44,7 @@
   margin-bottom: 6px;
 }
 .field .hint { font-weight: 400; color: var(--wg500); font-size: 0.8rem; }
+.check .hint { font-weight: 400; color: var(--wg500); font-size: 0.8rem; }
 
 .field input[type="text"],
 .field input[type="email"],
