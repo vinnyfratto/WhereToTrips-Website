@@ -3,7 +3,7 @@
     <div class="feature-split{% if s.flip %} flip{% endif %}">
       <div class="feature-img-wrap reveal{% if s.flip %} reveal-delay-1{% endif %}">
         <img class="feature-img{% if s.image.transparent %} img-transparent{% endif %}"{% if s.chips %} data-chip-target{% endif %} src="{{ s.image.src | thumb(900) }}" srcset="{{ s.image.src | thumbSet([520, 900]) }}"
-             sizes="(max-width: 960px) 92vw, 46vw" alt="{{ s.image.alt }}" loading="lazy" />
+             sizes="(max-width: 960px) 92vw, 46vw" alt="{{ s.image.alt }}" loading="lazy"{% if s.image.focus %} style="object-position: {{ s.image.focus }};"{% endif %} />
         {% if s.stats %}
         {% for st in s.stats %}
         <div class="feature-stat" style="{% if loop.first %}top: 28px; right: -20px;{% else %}bottom: 40px; right: -20px;{% endif %}">

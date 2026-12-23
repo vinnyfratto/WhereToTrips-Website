@@ -112,6 +112,7 @@ collections:
                       - { name: src, widget: image }
                       - { name: alt, widget: string }
                       - { label: "Image on Transparent (skip the white card + shadow)", name: transparent, widget: boolean, default: false, required: false }
+                      - { label: "Which part of the photo to keep when it is cropped (for example: right center)", name: focus, widget: string, required: false }
                   - label: "Second image (optional — overlaps the main image, bottom corner)"
                     name: image2
                     widget: object

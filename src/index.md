@@ -52,6 +52,7 @@ sections:
     image:
       src: /media/hotel-credit/robe-lounger.jpg
       alt: A woman in a robe relaxing on a lounger
+      focus: right center
     id: hotel-offer
     hideAfter: '2027-01-01'
     flip: true
