@@ -429,6 +429,8 @@ section.block.tint { background: var(--tint); }
   font-size: clamp(32px, 4vw, 50px); line-height: 1.1;
   margin: 16px 0 20px; white-space: pre-line;
 }
+/* A % in an offer headline is always small and raised (10%). */
+.feature-text h2 sup { font-size: .5em; vertical-align: baseline; position: relative; top: -.72em; margin-left: .04em; letter-spacing: 0; }
 .feature-text .lede { margin-bottom: 20px; }
 .feature-text .body-copy { color: var(--wg600); font-size: 15px; line-height: 1.75; }
 

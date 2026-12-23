@@ -47,6 +47,10 @@
         {
           "label": "Destinations",
           "href": "/destinations/"
+        },
+        {
+          "label": "Hotel Offer: 10% Back",
+          "href": "/hotel-credit/"
         }
       ]
     },
