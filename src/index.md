@@ -43,6 +43,27 @@ sections:
           Imagine being able to plan and book together.
           Now you can!
   - type: feature_split
+    eyebrow: Year-end hotel offer
+    title:
+      pre: 10% back in credit on
+      accent: any hotel.
+      post: ''
+    lede: Book a hotel stay in the WhereTo Trips app by December 31, 2026, and get 10% of the hotel price back as credit. The stay itself can be anytime in 2027.
+    image:
+      src: /media/hotel-credit/robe-lounger.jpg
+      alt: A woman in a robe relaxing on a lounger
+    id: hotel-offer
+    hideAfter: '2027-01-01'
+    flip: true
+    background: true
+    body: New and existing accounts both qualify. No promo code needed.
+    image2: null
+    stats: []
+    features: []
+    cta:
+      label: See the offer
+      href: /hotel-credit/
+  - type: feature_split
     eyebrow: Now Available
     title:
       pre: Live now on

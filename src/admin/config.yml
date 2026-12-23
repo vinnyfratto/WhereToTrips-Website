@@ -92,6 +92,7 @@ collections:
                 label: Feature split
                 fields:
                   - { name: id, widget: string, required: false }
+                  - { label: "Hide from this date on (YYYY-MM-DD), for an offer with a deadline", name: hideAfter, widget: string, required: false }
                   - { label: "Flip image to right", name: flip, widget: boolean, default: false, required: false }
                   - { label: "Tinted background", name: background, widget: boolean, default: false, required: false }
                   - { name: eyebrow, widget: string, required: false }

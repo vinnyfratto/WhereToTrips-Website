@@ -94,6 +94,10 @@
           "href": "/app/"
         },
         {
+          "label": "Hotel Offer: 10% Back",
+          "href": "/hotel-credit/"
+        },
+        {
           "label": "How It Works",
           "href": "/how-it-works/"
         },

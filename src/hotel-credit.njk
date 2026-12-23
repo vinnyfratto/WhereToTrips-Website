@@ -1,0 +1,362 @@
+---
+layout: layouts/base.njk
+title: "10% Back in Credit on Hotels: WhereTo Trips Year-End Offer"
+description: "Book any 2027 hotel stay in the WhereTo Trips app by December 31, 2026 and get 10% of the hotel price back as credit. No promo code, no minimum, no limit."
+permalink: /hotel-credit/
+ogImage: /media/hotel-credit/beach-loungers.jpg
+ogImageAlt: "A couple relaxing on beach loungers"
+pageFaq:
+  - q: "Do I need a promo code?"
+    a: "No. There is no code to enter and nothing to sign up for. Book a 2027 hotel stay in the WhereTo Trips app by December 31, 2026, and you earn the credit once your stay is completed."
+  - q: "I already have a WhereTo Trips account. Does this work for me?"
+    a: "Yes. Existing accounts and new accounts both qualify."
+  - q: "I'm new. How do I get started?"
+    a: "Download WhereTo Trips from the App Store or Google Play, create your free account, and book your hotel in the app by December 31, 2026."
+  - q: "Does the booking have to be made in the app?"
+    a: "Yes. Only hotel bookings made in the WhereTo Trips app on iPhone or Android earn the credit."
+  - q: "What is the deadline?"
+    a: "You have to book by 11:59 PM your local time on December 31, 2026. The stay itself has to be in 2027."
+  - q: "Do flights earn credit?"
+    a: "No. Only hotel bookings earn credit. You can spend your credit on flights or hotels."
+  - q: "When do I get my credit?"
+    a: "Credit is earned once your stay is completed. It is then added to your WhereTo Trips account."
+  - q: "Is there a minimum or a limit?"
+    a: "No. You earn 10% of the hotel price before taxes and fees, with no minimum and no limit."
+  - q: "What happens if I cancel my booking?"
+    a: "Canceled bookings do not earn credit."
+  - q: "How long do I have to use my credit?"
+    a: "Credit expires 12 months after it is added to your account. It can be used on flights and hotels booked in WhereTo Trips, and it has no cash value."
+---
+{#
+  Landing page for the year-end hotel offer (10% back in credit). Social posts and
+  ads link here. Terms, word rules and the matching social images are in the app
+  repo: Content/Social/hotel-credit-promo/PROMO_BRIEF.md. Change the terms there
+  and here together.
+
+  Word rules that matter on this page: say "credit", never the cash version of that
+  phrase; say "WhereTo Trips", never the short name alone; the stay has to be in
+  2027; never promise when the credit shows up.
+
+  noindex on purpose: the offer ends Dec 31, 2026, and a search result for it would
+  outlive it. After that date the script at the bottom shows "This offer has ended".
+
+  Store badges: both are in the page so a computer or a browser without scripts sees
+  both. The script hides the one a phone cannot use and, after a partner's link,
+  carries the partner the same way /get-app/ does.
+#}
+<style>
+  .hc { color: var(--navy); }
+  .hc h1 em, .hc h2 em { font-style: italic; color: var(--azure); }
+  .hc-kick { display: block; font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--azure); }
+  .hc-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hc-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .hc-badges .store-badge[hidden] { display: none; } /* the badge rule sets display, which would otherwise beat [hidden] */
+
+  /* Hero: the offer on the left, the photo from the ads on the right */
+  .hc-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: min(720px, 82vh); }
+  .hc-hero-txt { display: flex; flex-direction: column; justify-content: center; padding: 56px clamp(24px, 5vw, 72px); max-width: 720px; margin-left: auto; width: 100%; }
+  .hc-hero h1 { font-size: clamp(46px, 5.6vw, 84px); line-height: 1.03; letter-spacing: -.02em; margin-top: 16px; }
+  .hc-hero h1 b { font-weight: 700; }
+  .hc-hero h1 sup { font-size: .5em; vertical-align: baseline; position: relative; top: -.72em; margin-left: .04em; letter-spacing: 0; }
+  .hc-rule { height: 1px; background: var(--wg200); margin: 30px 0 24px; }
+  .hc-sub { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.4; font-weight: 600; }
+  .hc-count { margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--amber-deep); min-height: 1.5em; }
+  .hc-ended-note { display: none; margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--amber-deep); }
+  .hc.is-ended .hc-count { display: none; }
+  .hc.is-ended .hc-ended-note { display: block; }
+  .hc-hero .hc-badges { margin-top: 26px; }
+  .hc-small { margin-top: 18px; font-size: 15px; line-height: 1.6; color: var(--wg600); }
+  .hc-hero-pic { position: relative; min-height: 320px; }
+  .hc-hero-pic img { position: absolute; inset: 0; object-position: 50% 100%; }
+
+  .hc-sec { padding: clamp(56px, 7vw, 96px) 24px; }
+  .hc-in { max-width: 1160px; margin: 0 auto; }
+  .hc-sec h2 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -.01em; margin-top: 12px; }
+  .hc-lede { margin-top: 16px; font-size: 18px; line-height: 1.65; color: var(--ink-soft); max-width: 36em; }
+
+  /* How it works */
+  .hc-how { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hc-how-pic { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; }
+  .hc-how-pic img { object-position: 50% 38%; }
+  .hc-steps { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--wg200); }
+  .hc-steps li { display: flex; align-items: center; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--wg200); font-size: 18px; line-height: 1.4; font-weight: 600; }
+  .hc-steps li span { font-family: var(--serif); font-style: italic; font-size: 40px; line-height: 1; color: var(--azure); width: 26px; text-align: center; flex-shrink: 0; }
+  .hc-stays .hc-badges { justify-content: center; margin-top: 40px; }
+
+  /* Hotel photos */
+  .hc-stays { background: var(--wg100); }
+  .hc-stays-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+  .hc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 38px; }
+  .hc-grid figure { margin: 0; }
+  .hc-pics { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-md); background: var(--wg200); }
+  .hc-pics img { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+  .hc-pics img.is-on { opacity: 1; }
+  .hc-grid figcaption { display: grid; margin-top: 12px; font-size: 14.5px; line-height: 1.4; color: var(--wg600); }
+  .hc-grid figcaption span { grid-area: 1 / 1; opacity: 0; transition: opacity .6s ease; }
+  .hc-grid figcaption span.is-on { opacity: 1; }
+  .hc-grid figcaption b { display: block; font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--navy); }
+
+  /* The details */
+  .hc-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 72px); margin: 36px 0 0; border-top: 1px solid var(--wg200); }
+  .hc-facts div { padding: 22px 0; border-bottom: 1px solid var(--wg200); }
+  .hc-facts dt { font-family: var(--serif); font-size: 22px; line-height: 1.25; }
+  .hc-facts dd { margin: 6px 0 0; font-size: 16px; line-height: 1.65; color: var(--ink-soft); }
+
+  /* Using the credit */
+  .hc-use { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hc-math { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; border-top: 1px solid var(--wg200); border-bottom: 1px solid var(--wg200); padding: 22px 0; }
+  .hc-math b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; color: var(--azure); }
+  .hc-math span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--wg600); }
+  .hc-note { margin-top: 12px; font-size: 13px; color: var(--wg500); }
+  .hc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hc-pair figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius-md); }
+  .hc-pair figure:first-child img { object-position: 60% 35%; }
+  .hc-pair figure:last-child { margin-top: 40px; }
+  .hc-pair figure:last-child img { object-position: 80% 30%; }
+
+  /* Questions, last call, terms */
+  .hc-faq { background: var(--wg100); }
+  .hc-faq .hc-in { max-width: 760px; }
+  .hc-faq .faq-list { margin-top: 26px; }
+  .hc-last { text-align: center; }
+  .hc-last .hc-badges { justify-content: center; margin-top: 28px; }
+  .hc-last .hc-lede { margin-left: auto; margin-right: auto; }
+  .hc-terms { max-width: 760px; margin: 56px auto 0; padding-top: 22px; border-top: 1px solid var(--wg200); text-align: left; font-size: 13px; line-height: 1.7; color: var(--wg500); }
+  .hc-terms b { color: var(--wg600); }
+
+  @media (max-width: 860px) {
+    .hc-hero { grid-template-columns: 1fr; min-height: 0; }
+    .hc-hero-pic { order: -1; aspect-ratio: 4 / 3; min-height: 0; }
+    .hc-hero-txt { padding: 34px 22px 44px; max-width: none; }
+    .hc-how, .hc-use { grid-template-columns: 1fr; }
+    .hc-facts { grid-template-columns: 1fr; }
+    .hc-grid { grid-template-columns: 1fr; gap: 26px; }
+    .hc-steps li { font-size: 17px; }
+    .hc-pair figure:last-child { margin-top: 24px; }
+  }
+  @media (max-width: 520px) {
+    .hc-math { grid-template-columns: 1fr; gap: 16px; }
+    .hc-badges { gap: 10px; }
+  }
+</style>
+
+{%- macro badges() %}
+<div class="hc-badges">
+  <a class="store-badge store-badge-apple" data-store="apple" href="{{ site.store.appleHref }}"><img src="/StoreBadges/app-store-badge-black.svg" alt="Download on the App Store" height="54" /></a>
+  <a class="store-badge store-badge-google" data-store="google" href="{{ site.store.googleHref }}"><img src="/StoreBadges/google-play-badge.png" alt="Get it on Google Play" height="80" /></a>
+</div>
+{%- endmacro %}
+
+<main class="hc" id="hc">
+  <section class="hc-hero">
+    <div class="hc-hero-txt">
+      <span class="hc-kick">Year-end hotel offer</span>
+      <h1><b>10<sup>%</sup></b> back in credit on <em>any hotel.</em></h1>
+      <div class="hc-rule"></div>
+      <p class="hc-sub">Book a hotel stay in the WhereTo Trips app by Dec&nbsp;31.<br />The stay itself can be anytime in 2027.</p>
+      <p class="hc-count" id="hc-count" aria-live="polite"></p>
+      <p class="hc-ended-note">This offer ended on December 31, 2026.</p>
+      {{ badges() }}
+      <p class="hc-small">Free on iPhone and Android. For new and existing accounts. No promo code needed.</p>
+    </div>
+    <div class="hc-hero-pic">
+      <img class="hc-photo" src="/media/hotel-credit/beach-loungers.jpg" alt="A couple holding hands on beach loungers, looking out at the water" width="1600" height="1036" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="hc-sec">
+    <div class="hc-in hc-how">
+      <div class="hc-how-pic reveal">
+        <img class="hc-photo" src="/media/hotel-credit/robe-lounger.jpg" alt="A woman in a robe relaxing on a lounger" width="1400" height="933" loading="lazy" />
+      </div>
+      <div class="reveal reveal-delay-1">
+        <span class="hc-kick">How it works</span>
+        <h2>Book now. <em>Relax later.</em></h2>
+        <ol class="hc-steps">
+          <li><span>1</span>Get WhereTo Trips. It's free on iPhone and Android.</li>
+          <li><span>2</span>Book any 2027 hotel stay in the app by Dec 31. No promo code needed.</li>
+          <li><span>3</span>After your stay, 10% of the hotel price is added to your account as WhereTo Trips credit.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-sec hc-stays">
+    <div class="hc-in">
+      <div class="hc-stays-head reveal">
+        <div>
+          <span class="hc-kick">Any hotel, anywhere</span>
+          <h2>Every hotel in the app <em>qualifies.</em></h2>
+        </div>
+        <p class="hc-lede">A city weekend, a ski lodge, a beach resort, anywhere in the world. If you book the hotel in the WhereTo Trips app by Dec 31 and stay in 2027, it earns 10% back in credit.</p>
+      </div>
+      <div class="hc-grid reveal reveal-delay-1" id="hc-hotels">
+        <figure>
+          <div class="hc-pics">
+            <img class="hc-photo is-on" src="/media/hotel-credit/hotel-new-york.jpg" alt="The fireplace lounge at The Wallace Hotel in New York" width="1400" height="935" loading="lazy" />
+            <img class="hc-photo" src="/media/hotel-credit/hotel-whistler.jpg" alt="Nita Lake Lodge in Whistler under fresh snow at dusk" width="1400" height="934" loading="lazy" />
+            <img class="hc-photo" src="/media/hotel-credit/hotel-chicago.jpg" alt="LondonHouse Chicago on the Chicago River" width="1400" height="934" loading="lazy" />
+          </div>
+          <figcaption>
+            <span class="is-on"><b>The Wallace Hotel</b>New York, NY</span>
+            <span><b>Nita Lake Lodge</b>Whistler, Canada</span>
+            <span><b>LondonHouse Chicago</b>Chicago, IL</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="hc-pics">
+            <img class="hc-photo is-on" src="/media/hotel-credit/hotel-kyoto.jpg" alt="The Gate Hotel Kyoto Takasegawa lit up at dusk" width="1400" height="933" loading="lazy" />
+            <img class="hc-photo" src="/media/hotel-credit/hotel-maui.jpg" alt="The pools at Andaz Maui at Wailea Resort at sunset" width="1400" height="788" loading="lazy" />
+            <img class="hc-photo" src="/media/hotel-credit/hotel-florence.jpg" alt="The view of the Ponte Vecchio from a balcony at Hotel degli Orafi in Florence" width="1400" height="933" loading="lazy" />
+          </div>
+          <figcaption>
+            <span class="is-on"><b>The Gate Hotel Kyoto Takasegawa</b>Kyoto, Japan</span>
+            <span><b>Andaz Maui at Wailea Resort</b>Maui, HI</span>
+            <span><b>Hotel degli Orafi</b>Florence, Italy</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="hc-pics">
+            <img class="hc-photo is-on" src="/media/hotel-credit/hotel-paris.jpg" alt="The rooftop terrace at H&ocirc;tel Dame des Arts in Paris, with the Eiffel Tower in the distance" width="1400" height="934" loading="lazy" />
+            <img class="hc-photo" src="/media/hotel-credit/hotel-nashville.jpg" alt="The art deco front of Holston House in Nashville" width="1400" height="935" loading="lazy" />
+            <img class="hc-photo" src="/media/hotel-credit/hotel-lake-louise.jpg" alt="Fairmont Ch&acirc;teau Lake Louise in winter, with snowy mountains behind it" width="1400" height="786" loading="lazy" />
+          </div>
+          <figcaption>
+            <span class="is-on"><b>H&ocirc;tel Dame des Arts</b>Paris, France</span>
+            <span><b>Holston House</b>Nashville, TN</span>
+            <span><b>Fairmont Ch&acirc;teau Lake Louise</b>Lake Louise, Canada</span>
+          </figcaption>
+        </figure>
+      </div>
+      {{ badges() }}
+    </div>
+  </section>
+
+  <section class="hc-sec">
+    <div class="hc-in">
+      <div class="reveal">
+        <span class="hc-kick">The details</span>
+        <h2>Everything you <em>need to know.</em></h2>
+      </div>
+      <dl class="hc-facts reveal reveal-delay-1">
+        <div><dt>Who can get it</dt><dd>Anyone with a WhereTo Trips account. New accounts and existing accounts both qualify. There is no promo code and nothing to sign up for.</dd></div>
+        <div><dt>Where to book</dt><dd>In the WhereTo Trips app on iPhone or Android. Only hotel bookings made in the app earn the credit.</dd></div>
+        <div><dt>What earns credit</dt><dd>Hotel bookings. Flights do not earn credit, but you can spend your credit on them.</dd></div>
+        <div><dt>Book by</dt><dd>11:59 PM your local time on December 31, 2026.</dd></div>
+        <div><dt>Stay dates</dt><dd>Your stay has to be in 2027. Any time of year works.</dd></div>
+        <div><dt>How much you get</dt><dd>10% of the hotel price before taxes and fees. There is no minimum and no limit.</dd></div>
+        <div><dt>When you get it</dt><dd>Credit is earned once your stay is completed. It is then added to your WhereTo Trips account.</dd></div>
+        <div><dt>How to use it</dt><dd>On any flight or hotel booked in WhereTo Trips. Credit expires 12 months after it is added and has no cash value.</dd></div>
+        <div><dt>If you cancel</dt><dd>Canceled bookings do not earn credit.</dd></div>
+        <div><dt>What it costs</dt><dd>Nothing. WhereTo Trips is free to download, with no subscription.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="hc-sec" style="padding-top:0">
+    <div class="hc-in hc-use">
+      <div class="reveal">
+        <span class="hc-kick">Your credit</span>
+        <h2>Put it toward your <em>next trip.</em></h2>
+        <p class="hc-lede">A bigger stay earns more credit. Use it on any flight or hotel you book in WhereTo Trips within 12 months of getting it.</p>
+        <div class="hc-math">
+          <div><b>$80</b><span>in credit on an $800 hotel stay</span></div>
+          <div><b>$120</b><span>in credit on a $1,200 hotel stay</span></div>
+          <div><b>$200</b><span>in credit on a $2,000 hotel stay</span></div>
+        </div>
+        <p class="hc-note">The $80, $120 and $200 examples are for illustration only. Hotel prices are before taxes and fees.</p>
+      </div>
+      <div class="hc-pair reveal reveal-delay-1">
+        <figure><img class="hc-photo" src="/media/hotel-credit/colosseum.jpg" alt="A woman looking out at the Colosseum in Rome" width="1200" height="800" loading="lazy" /></figure>
+        <figure><img class="hc-photo" src="/media/hotel-credit/vineyard.jpg" alt="A couple walking through a vineyard" width="1200" height="800" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-sec hc-faq">
+    <div class="hc-in">
+      <span class="hc-kick">Questions</span>
+      <h2>Good to <em>know.</em></h2>
+      <div class="faq-list">
+        {#- Questions live in the front matter (pageFaq) so the page and its FAQ structured data always match. -#}
+        {%- for f in pageFaq %}
+        <details class="faq-item"><summary>{{ f.q }}</summary><div class="faq-body">{{ f.a }}</div></details>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="hc-sec hc-last">
+    <div class="hc-in">
+      <span class="hc-kick">Ends December 31</span>
+      <h2>Book by Dec 31. <em>Stay in 2027.</em></h2>
+      <p class="hc-lede">Get WhereTo Trips, book your hotel, and 10% of the hotel price comes back as credit after your stay.</p>
+      {{ badges() }}
+      <p class="hc-terms"><b>Offer terms.</b> For hotel bookings made in the WhereTo Trips app by 11:59 PM your local time on December 31, 2026, for stays in 2027. Open to new and existing WhereTo Trips accounts. Earn credit equal to 10% of the hotel price before taxes and fees, with no minimum and no limit. No promo code needed. Credit is earned once your stay is completed and is added to your WhereTo Trips account. Canceled bookings do not earn credit. Credit can be used on flights and hotels booked in WhereTo Trips, has no cash value, and expires 12 months after it is added.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    /* Days left, by the visitor's own clock: the deadline is 11:59 PM local time
+       on Dec 31, 2026. From Jan 1, 2027 the page says the offer has ended. */
+    var end = new Date(2027, 0, 1);
+    var left = Math.ceil((end - new Date()) / 864e5);
+    var count = document.getElementById('hc-count');
+    if (left <= 0) {
+      document.getElementById('hc').classList.add('is-ended');
+    } else if (left <= 31) {
+      count.textContent = left === 1 ? 'Last day to book.' : left + ' days left to book.';
+    }
+
+    /* A phone sees only its own store's badge. Same test as /app/. */
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPod/i.test(ua);
+    var android = /Android/i.test(ua) && /Mobile/i.test(ua);
+    var hide = ios ? 'google' : android ? 'apple' : '';
+    if (hide) document.querySelectorAll('.hc-badges [data-store="' + hide + '"]').forEach(function (el) { el.hidden = true; });
+
+    /* Store links. After a partner's link (/promo/CODE) they carry the partner,
+       the same way /get-app/ does: Google Play in the install referrer, the App
+       Store as Apple's campaign link. Without a partner, the App Store link is
+       still a campaign link, so App Store Connect counts this page's installs.
+       Google Play is left alone then: the base layout adds an ad click's own
+       values to it. */
+    var APPSTORE_PROVIDER_TOKEN = '129265814';
+    var APP_ID = '6798015454';
+    var PACKAGE = 'com.vcinnovationsgroup.whereto';
+    function cookie(name) {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+    var clean = function (v) { return (v || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40); };
+    var code = clean(new URLSearchParams(location.search).get('ref') || cookie('wt_ref'));
+    var click = clean(cookie('wt_ref_click'));
+    var apple = 'https://apps.apple.com/app/apple-store/id' + APP_ID + '?pt=' + APPSTORE_PROVIDER_TOKEN
+      + '&ct=' + encodeURIComponent(code || 'hotel-credit') + '&mt=8';
+    document.querySelectorAll('.hc-badges [data-store="apple"]').forEach(function (a) { a.href = apple; });
+    if (code) {
+      var referrer = 'utm_source=partner&utm_medium=promo&utm_campaign=' + code + '&wt_ref=' + code + (click ? '&wt_click=' + click : '');
+      var play = 'https://play.google.com/store/apps/details?id=' + PACKAGE + '&referrer=' + encodeURIComponent(referrer);
+      document.querySelectorAll('.hc-badges [data-store="google"]').forEach(function (a) { a.href = play; });
+    }
+  })();
+
+  // Hotel photos: each of the three frames cycles through its own three hotels.
+  (function () {
+    var figs = document.querySelectorAll('#hc-hotels figure');
+    if (!figs.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var n = 0;
+    function show(fig, i) {
+      [fig.querySelectorAll('.hc-pics img'), fig.querySelectorAll('figcaption span')].forEach(function (set) {
+        for (var k = 0; k < set.length; k++) set[k].classList.toggle('is-on', k === i % set.length);
+      });
+    }
+    setInterval(function () {
+      if (document.hidden) return;
+      n++;
+      figs.forEach(function (fig, c) { setTimeout(function () { show(fig, n); }, c * 350); });
+    }, 5000);
+  })();
+</script>

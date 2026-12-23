@@ -1,4 +1,4 @@
-<section class="block{% if s.background %} tint{% endif %}"{% if s.id %} id="{{ s.id }}"{% endif %}>
+<section class="block{% if s.background %} tint{% endif %}"{% if s.id %} id="{{ s.id }}"{% endif %}{% if s.hideAfter %} data-hide-after="{{ s.hideAfter }}"{% endif %}>
   <div class="wrap">
     <div class="feature-split{% if s.flip %} flip{% endif %}">
       <div class="feature-img-wrap reveal{% if s.flip %} reveal-delay-1{% endif %}">
@@ -40,3 +40,7 @@
     </div>
   </div>
 </section>
+{%- if s.hideAfter %}
+{#- A dated section (an offer with a deadline) takes itself off the page from that day on, by the visitor's own clock. hideAfter is YYYY-MM-DD, the first day it is gone. -#}
+<script>(function(){var el=document.currentScript.previousElementSibling,d=(el.getAttribute('data-hide-after')||'').split('-');if(d.length===3&&new Date()>=new Date(+d[0],d[1]-1,+d[2]))el.hidden=true;})();</script>
+{%- endif %}
